@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'widgets/lottie_input.dart';
+import 'widgets/lottie_display.dart';
 
 void main() {
   runApp(const PlaygroundApp());
@@ -85,7 +86,14 @@ class _LottiePlaygroundPageState extends State<LottiePlaygroundPage> {
             ),
             const SizedBox(height: 16),
             if (_lottieData != null)
-              const Text('Animation loaded! (display coming next)'),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 600),
+                    child: LottieDisplay(lottieData: _lottieData!),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
