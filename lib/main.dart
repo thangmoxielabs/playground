@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import 'widgets/lottie_input.dart';
+
 void main() {
   runApp(const PlaygroundApp());
 }
@@ -39,16 +41,53 @@ class _PlaygroundAppState extends State<PlaygroundApp> {
   }
 }
 
-class LottiePlaygroundPage extends StatelessWidget {
+class LottiePlaygroundPage extends StatefulWidget {
   final VoidCallback onToggleTheme;
 
   const LottiePlaygroundPage({super.key, required this.onToggleTheme});
 
   @override
+  State<LottiePlaygroundPage> createState() => _LottiePlaygroundPageState();
+}
+
+class _LottiePlaygroundPageState extends State<LottiePlaygroundPage> {
+  Map<String, dynamic>? _lottieData;
+
+  void _onLottieLoaded(Map<String, dynamic> data) {
+    setState(() {
+      _lottieData = data;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Text('Lottie Playground'),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Lottie Playground',
+                    style: ShadTheme.of(context).textTheme.h3),
+                ShadButton.ghost(
+                  onPressed: widget.onToggleTheme,
+                  leading: const Icon(LucideIcons.sunMoon),
+                  child: const Text('Theme'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: LottieInput(onLottieLoaded: _onLottieLoaded),
+            ),
+            const SizedBox(height: 16),
+            if (_lottieData != null)
+              const Text('Animation loaded! (display coming next)'),
+          ],
+        ),
       ),
     );
   }
